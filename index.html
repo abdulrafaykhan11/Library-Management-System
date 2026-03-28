@@ -17,24 +17,24 @@
         <main class="container">
             <section class="hero-panel">
                 <div class="hero-copy">
-                    <span class="eyebrow">Curated Reading Experience</span>
+                    <span class="eyebrow">Reading Room Archive</span>
                     <h1>Library Management System</h1>
                     <p>
-                        Organize your book collection with a refined dashboard that feels modern,
-                        premium, and effortless to use.
+                        Manage shelves, catalog titles, and track availability through a warm
+                        library-inspired workspace built to feel calm, classic, and clear.
                     </p>
                 </div>
 
                 <div class="hero-stats">
                     <div class="stat-card">
-                        <span class="stat-label">Collection</span>
-                        <strong>10k+</strong>
-                        <p>Books managed with a clean and elegant workflow.</p>
+                        <span class="stat-label">Shelves</span>
+                        <strong>412</strong>
+                        <p>Organized sections for finance, self-growth, literature, and more.</p>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-label">Access</span>
-                        <strong>24/7</strong>
-                        <p>Designed for fast updates, smooth browsing, and clarity.</p>
+                        <span class="stat-label">Readers</span>
+                        <strong>1.2k</strong>
+                        <p>A catalog designed for smooth searches, quick updates, and daily use.</p>
                     </div>
                 </div>
             </section>
@@ -44,7 +44,7 @@
                     <div class="section-heading">
                         <span class="section-tag">Entry Panel</span>
                         <h2>Add a New Book</h2>
-                        <p>Fill in the details below to keep your library inventory complete and up to date.</p>
+                        <p>Register a fresh title in the catalog and keep the reading room inventory current.</p>
                     </div>
 
                     <form id="addBookForm">
@@ -65,8 +65,8 @@
                             </div>
 
                             <div class="input-group">
-                                <label for="price">Price</label>
-                                <input type="number" id="price" placeholder="1499" required>
+                                <label for="price">Price (USD)</label>
+                                <input type="number" id="price" placeholder="24.99" step="0.01" min="0" required>
                             </div>
                         </div>
 
@@ -74,7 +74,7 @@
                             <label for="status">Availability Status</label>
                             <select id="status" required>
                                 <option value="Available">Available</option>
-                                <option value="Issued">Issued</option>
+                                <option value="Unavailable">Unavailable</option>
                             </select>
                         </div>
 
@@ -86,7 +86,23 @@
                     <div class="section-heading">
                         <span class="section-tag">Live Inventory</span>
                         <h2>Book Inventory</h2>
-                        <p>Your catalog overview with a polished, dashboard-style presentation.</p>
+                        <p>Browse the active catalog with a table styled like a modern library register.</p>
+                    </div>
+
+                    <div class="table-toolbar">
+                        <div class="toolbar-copy">
+                            <span class="toolbar-label">Filter Books</span>
+                            <p>Switch between all catalog entries or just the titles currently in stock.</p>
+                        </div>
+
+                        <div class="toolbar-filter">
+                            <label for="filterStatus">Status</label>
+                            <select id="filterStatus">
+                                <option value="All">All</option>
+                                <option value="Available">Available</option>
+                                <option value="Unavailable">Unavailable</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="table-wrap">

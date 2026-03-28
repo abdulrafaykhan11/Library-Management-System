@@ -1,5 +1,80 @@
 let tableBody = document.getElementById("bookTableBody");
 let form = document.getElementById("addBookForm");
+let filterStatus = document.getElementById("filterStatus");
+let allBooks = [];
+
+function normalizeStatus(status) {
+  return status === "Unavailable" ? "Unavailable" : "Available";
+}
+
+function normalizePrice(price) {
+  let cleanPrice = String(price).replace(/\$/g, "").trim();
+  let numericPrice = Number(cleanPrice);
+
+  if (Number.isNaN(numericPrice)) {
+    return `$${cleanPrice}`;
+  }
+
+  return `$${numericPrice.toFixed(2)}`;
+}
+
+function createRow(book) {
+  let statusClass =
+    book.status === "Available" ? "status-badge status-available" : "status-badge status-unavailable";
+
+  return `
+    <tr>
+      <td>${book.id}</td>
+      <td>${book.title}</td>
+      <td>${book.author}</td>
+      <td>${book.category}</td>
+      <td>${book.price}</td>
+      <td><span class="${statusClass}">${book.status}</span></td>
+    </tr>`;
+}
+
+function renderBooks(books) {
+  let rows = "";
+
+  for (let book of books) {
+    rows += createRow(book);
+  }
+
+  tableBody.innerHTML = rows;
+}
+
+function applyFilter() {
+  let selectedStatus = filterStatus.value;
+
+  if (selectedStatus === "All") {
+    renderBooks(allBooks);
+    return;
+  }
+
+  let filteredBooks = allBooks.filter((book) => book.status === selectedStatus);
+  renderBooks(filteredBooks);
+}
+
+function getSavedBooks() {
+  return JSON.parse(localStorage.getItem("books")) || [];
+}
+
+function generateUniqueId() {
+  let usedIds = new Set(allBooks.map((book) => String(book.id)));
+
+  if (usedIds.size >= 900) {
+    throw new Error("No unique IDs left between 100 and 999.");
+  }
+
+  let randomId = "";
+
+  do {
+    randomId = String(Math.floor(Math.random() * 900) + 100);
+  } while (usedIds.has(randomId));
+
+  return randomId;
+}
+
 fetch("library.xml")
   .then((response) => response.text())
   .then((xmlText) => {
@@ -7,58 +82,61 @@ fetch("library.xml")
     let xmlDoc = parser.parseFromString(xmlText, "text/xml");
     let books = xmlDoc.getElementsByTagName("book");
 
-    let rows = "";
     for (let book of books) {
-      let id = book.getElementsByTagName("id")[0].textContent;
-      let title = book.getElementsByTagName("title")[0].textContent;
-      let author = book.getElementsByTagName("author")[0].textContent;
-      let category = book.getElementsByTagName("category")[0].textContent;
-      let price = book.getElementsByTagName("price")[0].textContent;
-      let status = book.getElementsByTagName("status")[0].textContent;
+      let singleBook = {
+        id: book.getElementsByTagName("id")[0].textContent,
+        title: book.getElementsByTagName("title")[0].textContent,
+        author: book.getElementsByTagName("author")[0].textContent,
+        category: book.getElementsByTagName("category")[0].textContent,
+        price: normalizePrice(book.getElementsByTagName("price")[0].textContent),
+        status: normalizeStatus(book.getElementsByTagName("status")[0].textContent),
+      };
 
-      rows += `
-        <tr>
-            <td>${id}</td>
-            <td>${title}</td>
-            <td>${author}</td>
-            <td>${category}</td>
-            <td>${price}</td>
-            <td>${status}</td>
-        </tr>`;
+      allBooks.push(singleBook);
     }
-    tableBody.innerHTML = rows;
+
+    let savedBooks = getSavedBooks().map((book) => ({
+      ...book,
+      price: normalizePrice(book.price),
+      status: normalizeStatus(book.status),
+    }));
+
+    allBooks = [...allBooks, ...savedBooks];
+    applyFilter();
+  })
+  .catch((error) => {
+    console.error("Could not load library.xml", error);
+
+    allBooks = getSavedBooks().map((book) => ({
+      ...book,
+      price: normalizePrice(book.price),
+      status: normalizeStatus(book.status),
+    }));
+
+    applyFilter();
   });
+
+filterStatus.addEventListener("change", applyFilter);
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  let title = document.getElementById("title").value;
-  const author = document.getElementById("author").value;
-  const category = document.getElementById("category").value;
-  const price = document.getElementById("price").value;
-  const status = document.getElementById("status").value;
+
+  let newId = generateUniqueId();
 
   let newBook = {
-    id: Date.now(),
-    title: title,
-    author: author,
-    category: category,
-    price: price,
-    status: status,
+    id: newId,
+    title: document.getElementById("title").value,
+    author: document.getElementById("author").value,
+    category: document.getElementById("category").value,
+    price: normalizePrice(document.getElementById("price").value),
+    status: normalizeStatus(document.getElementById("status").value),
   };
-  console.log(newBook);
-  
 
-  let newRow = `
-  <tr>
-    <td>${newBook.id}</td>
-    <td>${newBook.title}</td>
-    <td>${newBook.author}</td>
-    <td>${newBook.category}</td>
-    <td>${newBook.price}</td>
-    <td>${newBook.status}</td>
-  </tr>`;
+  let savedBooks = getSavedBooks();
+  savedBooks.push(newBook);
+  localStorage.setItem("books", JSON.stringify(savedBooks));
 
-  tableBody.innerHTML += newRow;
-
+  allBooks.push(newBook);
+  applyFilter();
   form.reset();
 });

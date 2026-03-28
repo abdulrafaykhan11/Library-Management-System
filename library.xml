@@ -4,40 +4,40 @@
         <id>149</id>
         <title>Rich Dad Poor Dad</title>
         <author>Robert T. Kiyosaki</author>
-        <category>Productive</category>
-        <price>$234</price>
+        <category>Personal Finance</category>
+        <price>$18.99</price>
         <status>Available</status>
     </book>
     <book>
         <id>723</id>
         <title>Atomic Habits</title>
         <author>James Clear</author>
-        <category>Web</category>
-        <price>$264</price>
+        <category>Self Help</category>
+        <price>$16.99</price>
         <status>Unavailable</status>
     </book>
     <book>
         <id>367</id>
         <title>The Psychology of Money</title>
         <author>Morgan Housel</author>
-        <category>Web</category>
-        <price>$564</price>
+        <category>Finance</category>
+        <price>$19.99</price>
         <status>Available</status>
     </book>
     <book>
         <id>643</id>
         <title>Think and Grow Rich</title>
         <author>Napoleon Hill</author>
-        <category>Web</category>
-        <price>$364</price>
+        <category>Personal Development</category>
+        <price>$14.99</price>
         <status>Available</status>
     </book>
     <book>
         <id>144</id>
         <title>The 7 Habits of Highly Effective People</title>
         <author>Stephen R. Covey</author>
-        <category>Programming</category>
-        <price>$464</price>
+        <category>Leadership</category>
+        <price>$17.99</price>
         <status>Unavailable</status>
     </book>
 </library>
